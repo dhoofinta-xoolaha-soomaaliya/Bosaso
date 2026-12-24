@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOSASO LIVESTOCK EXPORT</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png.jpg">
+<link rel="apple-touch-icon" href="icon-192.png.jpg">
+<meta name="theme-color" content="#008060">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html,body{overflow-x:hidden;width:100%;max-width:100%}
+body{background:#f8f9fa;color:#1a1a1a}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:10px;width:100%;max-width:100vw;overflow:hidden}
+.logo{font-size:19px;font-weight:800;color:#008060;text-decoration:none}
+nav a{margin:0 10px;text-decoration:none;color:#374151;font-weight:500}
+.cart-btn{background:#1a1a1a;color:#fff;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:600;white-space:nowrap}
+#cartBtn{background:linear-gradient(135deg,#008060,#25d366);color:#fff;border:none;padding:11px 18px;border-radius:999px;cursor:pointer;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,128,96,.35);font-size:15px}
+#cartBtn:active{transform:scale(.96)}
+#cart-count{background:#fff;color:#008060;border-radius:999px;padding:1px 8px;margin-left:4px}
+.hero{background:linear-gradient(135deg,#004c3f 0%,#008060 100%);color:white;text-align:center;padding:60px 20px}
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero p{font-size:17px;margin-bottom:25px;opacity:.92}
+.hero-btn{background:#fff;color:#004c3f;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-block;margin:4px}
+.voice-btn{background:#25d366;color:#fff;padding:12px 24px;border-radius:6px;border:0;font-weight:700;cursor:pointer;font-size:16px;margin:4px}
+#voiceText{margin-top:16px;font-size:16px;min-height:22px}
+.container{max-width:1200px;margin:40px auto;padding:0 20px}
+.section-title{font-size:26px;margin-bottom:25px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+.product-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;transition:transform .2s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.05)}
+.product-img{width:100%;height:200px;background:#e6f4ea;display:grid;place-items:center;font-size:95px;object-fit:cover}
+.product-info{padding:18px}
+.product-title{font-size:18px;font-weight:600;margin-bottom:8px}
+.product-desc{color:#667781;font-size:14px;margin-bottom:10px}
+.product-price{font-size:16px;color:#008060;font-weight:700;margin-bottom:15px}
+.add-btn{width:100%;background:#008060;color:white;border:none;padding:11px;border-radius:6px;font-weight:600;cursor:pointer;font-size:15px}
+.cart-modal{display:none;position:fixed;top:0;right:0;width:min(360px,92vw);height:100%;background:white;box-shadow:-5px 0 15px rgba(0,0,0,.1);padding:25px;z-index:200;flex-direction:column;justify-content:space-between;overflow-y:auto}
+.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px}
+.cart-items{flex-grow:1;overflow-y:auto;margin:20px 0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f1f1f1;gap:8px}
+.qty button{width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer}
+.del-btn{background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:6px 9px;cursor:pointer;font-weight:700}
+#orderNote,#cartSellerWhatsapp,.cart-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-bottom:10px;font-size:15px}
+.checkout-btn{width:100%;background:#25d366;color:white;padding:14px;border:none;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.voice-order-btn{width:100%;background:#1a1a1a;color:white;padding:14px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer}
+footer{background:#1a1a1a;color:#9ca3af;text-align:center;padding:30px;margin-top:60px;width:100%;max-width:100vw;overflow:hidden}
+@media(max-width:640px){
+nav{display:none}
+.hero h1{font-size:29px}
+.logo{font-size:15px}
+header{flex-wrap:wrap;padding:12px 4%}
+header span{width:100%;display:flex;gap:8px}
+header span button{flex:1}
+}
+.order-form{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.order-form label{font-size:14px;font-weight:600;color:#374151;display:block}
+.order-form input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-top:6px;font-size:15px}
+.order-form .full{grid-column:1/-1}
+#sellerBtn{display:none;width:100%;background:#008060;color:white;padding:14px;border:none;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.fee-box{background:#e6f4ea;border:1px solid #bfe3cf;border-radius:8px;padding:12px;margin-bottom:12px;font-weight:700;color:#004c3f}
+.fee-box input{width:70px;padding:7px;border:1px solid #bfe3cf;border-radius:6px;font-size:15px}
+.fee-box button{background:#fff;border:1px solid #bfe3cf;border-radius:6px;padding:7px 10px;cursor:pointer;font-weight:700}
+.undo-btn{width:100%;background:#fff;border:1px solid #ddd;color:#1a1a1a;padding:12px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo" style="display:flex;align-items:center;gap:10px"><img src="icon-192.png.jpg" alt="BOSASO LIVESTOCK EXPORT" style="width:42px;height:42px;border-radius:50%;object-fit:cover">BOSASO LIVESTOCK EXPORT</a>
+  <nav><a href="#">Bogga Hore</a><a href="#products">Xoolaha</a><a href="#about">Nagu Saabsan</a></nav>
+  <span style="display:flex;gap:8px">
+  <button class="cart-btn" style="background:#008060" onclick="installApp()">📲 App-ka Soo Dejiso</button>
+  <button id="cartBtn" onclick="toggleCart()">🛒 Gaadhiga <span id="cart-count">0</span></button>
+  </span>
+</header>
+
+<section class="hero">
+  <h1>BOSASO LIVESTOCK EXPORT</h1>
+  <p>Geel, Dibiyo, Ido iyo Ari tayo sare leh oo dhoofin ah, Bosaso ilaa meel walba.</p>
+  <a href="#products" class="hero-btn">Hadda Dalbo</a>
+  <button class="voice-btn" onclick="voiceOrder()">🎤 Cod ku Dalbo</button>
+  <div id="voiceText"></div>
+</section>
+
+<div class="container" id="products">
+  <h2 class="section-title">Xoolaha Ugu Caansan</h2>
+  <div class="products-grid" id="product-list"></div>
+</div>
+
+<div class="container" id="order">
+  <h2 class="section-title">Foomka Dalabka</h2>
+  <form class="order-form" onsubmit="submitOrder(event)">
+    <label>Iibsadaha<input id="fBuyer" placeholder="Magacaaga oo buuxa qor" required></label>
+    <label>WhatsApp-kaaga<input id="fWhatsapp" placeholder="Number-kaaga WhatsApp qor" required></label>
+    <label>Email<input id="fEmail" value="mth.toreyeh@gmail.com" readonly></label>
+    <label>Iibiyaha La Codsaday<input id="fSeller" placeholder="Magaca iibiyaha qor"></label>
+    <label>WhatsApp-ka Iibiyaha<input id="fSellerWhatsapp" placeholder="Number-ka iibiyaha qor" oninput="document.getElementById('cartSellerWhatsapp').value=this.value"></label>
+    <label class="full">Dalabka<input id="fOrder" placeholder="Tirada iyo nooca xoolaha qor"></label>
+    <label>Ka Yimid<input id="fRouteFrom" placeholder="Meesha ay ka imanayaan qor"></label>
+    <label>Ku Socda<input id="fRouteTo" placeholder="Meesha ay ku socdaan qor"></label>
+    <label>Taariikhda<input id="fTimingDate" type="date"></label>
+    <label>Waqtiga<input id="fTiming" placeholder="Waqtiga dalabka qor"></label>
+    <div class="full">
+      <div class="fee-box">🕐 Adeega <span class="feePercentText">3</span>%: <span class="feeAmountText">$0.00</span><br>
+      Wadarta + Adeega: <span class="grandTotalText">$0.00</span><br>
+      <input class="feeInput" type="number" step="0.1" min="0" value="3" oninput="setFee(this.value)"> %
+      <button type="button" onclick="deleteFee()">🗑 Tirtir</button></div>
+      <button class="checkout-btn" type="submit">💬 Dalabka Dir</button>
+      <button id="sellerBtn" type="button" onclick="sendToSeller()">💬 Iibiyaha Sidoo Kale u Dir</button>
+    </div>
+  </form>
+</div>
+
+<div class="container" id="about">
+  <h2 class="section-title">Nagu Saabsan</h2>
+  <p>BOSASO LIVESTOCK EXPORT, Bosaso, Puntland. Dalabka WhatsApp: +252 90 793 6593. Email: mth.toreyeh@gmail.com</p>
+</div>
+
+<div class="cart-modal" id="cart-modal">
+  <div>
+    <div class="cart-header"><h3>Gaadhigaaga</h3><button onclick="toggleCart()" style="background:none;border:none;font-size:20px;cursor:pointer">✕</button></div>
+    <div class="cart-items" id="cart-items"><p style="color:#666">Gaadhigu waa madhan yahay.</p></div>
+  </div>
+  <div>
+    <input class="cart-input" id="cartName" placeholder="Magacaaga qor" oninput="document.getElementById('fBuyer').value=this.value">
+    <input class="cart-input" id="cartNumber" placeholder="Number-kaaga qor" oninput="document.getElementById('fWhatsapp').value=this.value">
+    <input class="cart-input" id="cartAnimal" placeholder="Xoolaha magacooda qor: Geel / Dibiyo / Ido / Ari" oninput="updateManualTotal()">
+    <input class="cart-input" id="cartQty" type="number" min="1" value="1" placeholder="Inta aad rabto qor" oninput="updateManualTotal()">
+    <div style="display:flex;justify-content:space-between;font-weight:bold;margin-bottom:10px"><span>Total:</span><span id="manualTotal">$0.00</span></div>
+    <button class="undo-btn" onclick="addManual()">➕ Dalabka Ku Dar</button>
+    <button class="undo-btn" onclick="undoLast()">⏪ Ku Noqo Dalabkii Hore</button>
+    <input id="cartSellerWhatsapp" placeholder="WhatsApp-ka iibiyaha halkan qor" oninput="document.getElementById('fSellerWhatsapp').value=this.value">
+    <input id="orderNote" placeholder="Magacaaga / dalabkaaga qor ama cod ku sheeg">
+    <div style="display:flex;justify-content:space-between;font-weight:bold;margin-bottom:10px"><span>Wadarta Guud:</span><span>$<span id="cart-total">0.00</span></span></div>
+    <div class="fee-box">🕐 Adeega <span class="feePercentText">3</span>%: <span class="feeAmountText">$0.00</span><br>
+    Wadarta + Adeega: <span class="grandTotalText">$0.00</span><br>
+    <input class="feeInput" type="number" step="0.1" min="0" value="3" oninput="setFee(this.value)"> %
+    <button type="button" onclick="deleteFee()">🗑 Tirtir</button></div>
+    <button class="checkout-btn" onclick="checkout()">💬 WhatsApp ku Dalbo</button>
+    <button class="voice-order-btn" onclick="voiceOrder()">🎤 Cod ku Dalbo</button>
+  </div>
+</div>
+
+<footer><p>&copy; 2026 BOSASO LIVESTOCK EXPORT. WhatsApp +252907936593. Email: mth.toreyeh@gmail.com</p></footer>
+
+<script>
+const WHATSAPP="252907936593";
+const EMAIL="mth.toreyeh@gmail.com";
+const products=[
+  {id:1,name:"Geel",desc:"Geel Soomaaliyeed caafimaad qaba, dhoofin diyaar ah",price:1000,emoji:"🐪",img:"https://www.aljazeera.com/wp-content/uploads/2016/04/361fbe0adcde4494b05da74470b1c11e_18.jpeg?resize=730%2C410&quality=80",keys:["geel","camel"]},
+  {id:2,name:"Dibiyo",desc:"Dibiyo Soomaaliyeed tayo sare leh, dhoofin diyaar ah",price:1000,emoji:"🐂",img:"https://aljisrlivestock.com/assets/breeds/somali/somali_zebu_bull-800.webp",keys:["dibi","dibiyo","lo","sac","bull"]},
+  {id:3,name:"Ido",desc:"Ido Soomaaliyeed tayo sare leh, dhoofin diyaar ah",price:100,emoji:"🐑",img:"https://www.somaliaonline.com/wp-content/uploads/2017/11/hargeisa1.jpg",keys:["ido","wan","sheep"]},
+  {id:4,name:"Ari",desc:"Ari Soomaaliyeed caafimaad qaba, dhoofin diyaar ah",price:100,emoji:"🐐",img:"https://www.somaliaonline.com/wp-content/uploads/2015/08/goats-in-somaliland-somaliland.jpg",keys:["ari","ri","goat"]}
+];
+let cart=[];
+let undoStack=[];
+let feePercent=parseFloat(localStorage.getItem('bosaso_fee_percent'));
+if(isNaN(feePercent))feePercent=3;
+function saveUndo(){undoStack.push(JSON.stringify(cart));if(undoStack.length>30)undoStack.shift();}
+function undoLast(){
+  if(!undoStack.length){alert("Dalab hore oo aad ku noqoto ma jiro ⏪");return;}
+  cart=JSON.parse(undoStack.pop());
+  updateCart();
+  alert("⏪ Dalabkii hore waa laguu soo celiyay");
+}
+function setFee(v){
+  feePercent=parseFloat(v)||0;
+  localStorage.setItem('bosaso_fee_percent',feePercent);
+  updateCart();
+}
+function deleteFee(){
+  feePercent=0;
+  localStorage.removeItem('bosaso_fee_percent');
+  updateCart();
+  alert("🕐 Adeegii waa la tirtiray, browser-kaaga oo keliya");
+}
+function feeAmount(){return cartTotal()*feePercent/100;}
+function grandTotal(){return cartTotal()+feeAmount();}
+function money(n){return "$"+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function renderProducts(){
+  document.getElementById('product-list').innerHTML=products.map(p=>`
+    <div class="product-card">
+      <img class="product-img" src="${p.img}" alt="${p.name}">
+      <div class="product-info">
+        <div class="product-title">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price">${money(p.price)} / mid</div>
+        <button class="add-btn" onclick="addToCart(${p.id})">Ku Dar Gaadhiga</button>
+      </div>
+    </div>`).join('');
+}
+function addToCart(id,qty){
+  saveUndo();
+  let found=cart.find(i=>i.id===id);
+  if(found)found.qty+=(qty||1);
+  else cart.push({...products.find(p=>p.id===id),qty:qty||1});
+  updateCart();
+}
+function findAnimal(name){
+  let low=String(name||'').toLowerCase();
+  return products.find(p=>p.keys.some(k=>low.includes(k)));
+}
+function updateManualTotal(){
+  let p=findAnimal(document.getElementById('cartAnimal').value);
+  let qty=parseInt(document.getElementById('cartQty').value)||0;
+  document.getElementById('manualTotal').innerText=money(p?p.price*qty:0);
+}
+function addManual(){
+  let name=document.getElementById('cartName').value.trim();
+  let number=document.getElementById('cartNumber').value.trim();
+  let animal=document.getElementById('cartAnimal').value.trim();
+  let qty=parseInt(document.getElementById('cartQty').value)||0;
+  if(!name||!number||!animal||qty<1){alert("Magaca, Number-ka, Xoolaha magacooda iyo Inta aad rabto buuxi");return;}
+  let p=findAnimal(animal);
+  if(!p){alert("Xoolaha magacooda sax: Geel / Dibiyo / Ido / Ari");return;}
+  document.getElementById('fBuyer').value=name;
+  document.getElementById('fWhatsapp').value=number;
+  addToCart(p.id,qty);
+  alert("Dalabka waa lagu daray: "+qty+" x "+p.name+" = "+money(p.price*qty)+" ✅");
+}
+function deleteFromCart(id){
+  saveUndo();
+  cart=cart.filter(i=>i.id!==id);
+  updateCart();
+}
+function changeQty(id,d){
+  saveUndo();
+  let item=cart.find(i=>i.id===id);if(!item)return;
+  item.qty+=d;
+  if(item.qty<1)cart=cart.filter(i=>i.id!==id);
+  updateCart();
+}
+function cartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0);}
+function updateCart(){
+  document.getElementById('cart-count').innerText=cart.reduce((s,i)=>s+i.qty,0);
+  let box=document.getElementById('cart-items');
+  if(!cart.length){box.innerHTML='<p style="color:#666">Gaadhigu waa madhan yahay.</p>';}
+  else box.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <span>${item.emoji} ${item.name}<br><b>${money(item.price*item.qty)}</b></span>
+      <span class="qty"><button onclick="changeQty(${item.id},-1)">−</button> ${item.qty} <button onclick="changeQty(${item.id},1)">+</button>
+      <button class="del-btn" onclick="deleteFromCart(${item.id})">🗑 Tirtir</button></span>
+    </div>`).join('');
+  document.getElementById('cart-total').innerText=cartTotal().toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.querySelectorAll('.feePercentText').forEach(e=>e.innerText=feePercent);
+  document.querySelectorAll('.feeAmountText').forEach(e=>e.innerText=money(feeAmount()));
+  document.querySelectorAll('.grandTotalText').forEach(e=>e.innerText=money(grandTotal()));
+  document.querySelectorAll('.feeInput').forEach(e=>{if(document.activeElement!==e)e.value=feePercent;});
+}
+function toggleCart(){
+  let m=document.getElementById('cart-modal');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+function cleanNumber(n){return String(n||'').replace(/[^0-9]/g,'');}
+function orderMessage(){
+  let buyer=document.getElementById('fBuyer').value.trim()||document.getElementById('cartName').value.trim();
+  let whatsapp=document.getElementById('fWhatsapp').value.trim()||document.getElementById('cartNumber').value.trim();
+  let seller=document.getElementById('fSeller').value.trim();
+  let sellerWhatsapp=document.getElementById('fSellerWhatsapp').value.trim();
+  let order=document.getElementById('fOrder').value.trim();
+  if(!order&&cart.length)order=cart.map(i=>i.qty+" x "+i.emoji+" "+i.name).join(", ");
+  let routeFrom=document.getElementById('fRouteFrom').value.trim();
+  let routeTo=document.getElementById('fRouteTo').value.trim();
+  let timingDate=document.getElementById('fTimingDate').value;
+  let timing=document.getElementById('fTiming').value.trim();
+  let dateText="";
+  if(timingDate){
+    let d=new Date(timingDate+"T00:00:00");
+    dateText=d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+  }
+  let timingText=[dateText,timing].filter(Boolean).join(" - ");
+  return "NEW ORDER - Bosaso Export\n"+
+    "Buyer: "+buyer+"\n"+
+    "WhatsApp: "+whatsapp+"\n"+
+    "Email: "+EMAIL+"\n"+
+    "Requested seller: "+seller+" / "+sellerWhatsapp+"\n"+
+    "Order: "+order+"\n"+
+    "Total: "+money(cartTotal())+"\n"+
+    "Adeega "+feePercent+"%: "+money(feeAmount())+"\n"+
+    "Wadarta + Adeega: "+money(grandTotal())+"\n"+
+    "Route: "+routeFrom+" → "+routeTo+"\n"+
+    "Timing: "+timingText+"\n"+
+    "https://dhoofinta-xoolaha-soomaaliya.github.io";
+}
+function submitOrder(e){
+  e.preventDefault();
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(orderMessage()),"_blank");
+  if(cleanNumber(document.getElementById('fSellerWhatsapp').value)){
+    document.getElementById('sellerBtn').style.display='block';
+    alert("Dalabku BOSASO waa u tagay ✅ Hadda button-ka Iibiyaha u Dir taabo, isna waa u tagayaa");
+  }
+}
+function sendToSeller(){
+  let sellerNumber=cleanNumber(document.getElementById('fSellerWhatsapp').value);
+  if(!sellerNumber){alert("WhatsApp-ka iibiyaha geli");return;}
+  window.open("https://wa.me/"+sellerNumber+"?text="+encodeURIComponent(orderMessage()),"_blank");
+}
+function checkout(){
+  let note=document.getElementById('orderNote').value.trim();
+  if(!cart.length&&!note){alert("Fadlan marka hore xoolo ku dar gaadhiga, ama cod ku dalbo!");return;}
+  if(note&&!document.getElementById('fOrder').value)document.getElementById('fOrder').value=note;
+  toggleCart();
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  alert("Foomka Dalabka buuxi, kadib Dalabka Dir taabo ✅");
+}
+function voiceOrder(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert("Browser-kan cod ma taageero, Chrome isticmaal 🎤");return;}
+  let rec=new SR();
+  rec.lang="so-SO";
+  rec.interimResults=false;
+  document.getElementById('voiceText').innerText="🎤 Waan ku dhagaysanayaa... hadal";
+  rec.onresult=function(e){
+    let text=e.results[0][0].transcript;
+    document.getElementById('voiceText').innerText="🎤 "+text;
+    let low=text.toLowerCase();
+    let m=document.getElementById('cart-modal');m.style.display='flex';
+    if(low.includes("ku noqo")||low.includes("undo")){
+      undoLast();return;
+    }
+    if(low.includes("tirtir")||low.includes("delete")||low.includes("saar")){
+      if(low.includes("dhammaan")||low.includes("dhamaan")){
+        saveUndo();cart=[];updateCart();alert("Gaadhiga dhammaan waa la tirtiray 🗑");return;
+      }
+      let removed=[];
+      products.forEach(p=>{if(p.keys.some(k=>low.includes(k))){deleteFromCart(p.id);removed.push(p.name);}});
+      if(removed.length)alert("Waa la tirtiray: "+removed.join(", ")+" 🗑");
+      else alert("Maxaad tirtirtaa? Tusaale: tirtir geel");
+      return;
+    }
+    document.getElementById('orderNote').value=text;
+    document.getElementById('fOrder').value=text;
+    let added=[];
+    products.forEach(p=>{if(p.keys.some(k=>low.includes(k))){addToCart(p.id);added.push(p.name);}});
+    if(added.length)alert("Gaadhiga waa lagu daray: "+added.join(", ")+" ✅ Adeega "+feePercent+"%: "+money(feeAmount())+" Wadarta: "+money(grandTotal()));
+  };
+  rec.onerror=function(){document.getElementById('voiceText').innerText="Codka ma maqlin, mar kale isku day 🎤";};
+  rec.start();
+}
+renderProducts();updateCart();updateManualTotal();
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
+  else alert('Chrome menu ⋮ taabo, kadib App-ka Soo Dejiso / Shaashadda Hore ku Dar taabo 📲');
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
